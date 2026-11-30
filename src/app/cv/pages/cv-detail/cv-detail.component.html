@@ -5,9 +5,12 @@
 @if (record(); as record) {
   <section class="profile-layout">
     <div class="profile-summary">
-      <span class="avatar avatar-large"
-        >{{ record.data.firstname.charAt(0) }}{{ record.data.name.charAt(0) }}</span
-      >
+      <app-avatar
+        [path]="record.data.path"
+        [firstname]="record.data.firstname"
+        [name]="record.data.name"
+        [large]="true"
+      />
       <p class="eyebrow">LE PROFIL</p>
       <h1>{{ record.data.firstname }}<br />{{ record.data.name }}</h1>
       <p class="lead">{{ record.data.job }}</p>

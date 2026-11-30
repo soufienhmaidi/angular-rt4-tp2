@@ -1,0 +1,13 @@
+<span class="avatar" [class.avatar-large]="large()">
+  @if (showImage()) {
+    <img
+      [src]="imagePath()"
+      [alt]="label()"
+      (error)="onImageError()"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+  } @else {
+    <span class="initials" role="img" [attr.aria-label]="label()">{{ initials() }}</span>
+  }
+</span>

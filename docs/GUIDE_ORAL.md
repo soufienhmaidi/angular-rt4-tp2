@@ -33,6 +33,14 @@
 
 **Que se passe-t-il si l'API tombe ?** Un toast explique le problème et les profils fictifs sont affichés. Un id inconnu ne montre pas le CV d'une autre personne.
 
+**Pourquoi isAuthenticated ne déconnecte-t-il plus directement ?** C'est une lecture utilisée par les templates. Elle ne modifie aucun signal ni stockage. Les guards et l'intercepteur appellent explicitement le nettoyage d'une session expirée.
+
+**Comment fonctionne l'avatar ?** Un composant partagé affiche path comme image et revient aux initiales si l'URL est vide ou si le chargement échoue. Il est réutilisé dans la liste et le détail.
+
+**Pourquoi distinguer un 404 d'une panne réseau ?** Un CV absent n'indique pas une panne de l'API : on affiche « CV introuvable ». Un profil fictif connu conserve son détail de secours.
+
+**Pourquoi la route supprimer réutilise-t-elle le détail ?** Les informations et le bouton sont identiques ; authGuard protège le point d'entrée destiné à la suppression. Après login, aucune suppression n'est automatique : il faut cliquer sur le bouton. Le service vérifie la session avant le DELETE, et le serveur reste responsable de l'autorisation réelle.
+
 **Comment tester sans supprimer les données des autres groupes ?** Avec `npm run start:demo` et le compte local indiqué dans le README. Le mock reproduit les endpoints du Swagger, mais ne contacte pas l'API partagée.
 
 ## Petite démonstration

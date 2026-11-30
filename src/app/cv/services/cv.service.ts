@@ -38,11 +38,16 @@ export class CvService {
         if (!data || Number(data.id) !== id) throw new Error('Fiche invalide');
         return { data, source: 'api' as const };
       }),
-      catchError(() => {
+      catchError((error: unknown) => {
+        const fake = FAKE_CVS.find((cv) => cv.id === id && !this.removedFakeIds.has(id));
+        // Un vrai 404 n'est pas une panne. Les ids fictifs restent consultables
+        // lorsque la liste de secours a été affichée.
+        if (error instanceof HttpErrorResponse && error.status === 404 && !fake) {
+          return throwError(() => new Error('CV introuvable.'));
+        }
         this.notifications.show(
           'Problème de récupération du détail du CV. Recherche dans les fiches fictives.',
         );
-        const fake = FAKE_CVS.find((cv) => cv.id === id && !this.removedFakeIds.has(id));
         return fake
           ? of({ data: { ...fake }, source: 'fallback' as const })
           : throwError(

@@ -71,6 +71,15 @@ describe('CV : API, secours et suppression', () => {
     service.detail(999).subscribe({ error: () => (failed = true) });
     backend.expectOne('/api/personnes/999').flush({}, { status: 404, statusText: 'Not Found' });
     expect(failed).toBe(true);
+    expect(TestBed.inject(NotificationService).messages()).toEqual([]);
+  });
+  it('conserve le secours sur 404 pour un identifiant fictif connu', () => {
+    let value: CvResult<Cv> | undefined;
+    service.detail(900001).subscribe((v) => (value = v));
+    backend.expectOne('/api/personnes/900001').flush({}, { status: 404, statusText: 'Not Found' });
+    expect(value!.source).toBe('fallback');
+    expect(value!.data.id).toBe(900001);
+    expect(TestBed.inject(NotificationService).messages()).toHaveLength(1);
   });
   it('refuse une suppression sans connexion, sans envoyer de DELETE', () => {
     let failed = false;

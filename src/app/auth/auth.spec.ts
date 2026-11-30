@@ -1,3 +1,4 @@
+import { computed } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -120,10 +121,17 @@ describe('Authentification, guards, validateur et intercepteur', () => {
     expect(auth.isAuthenticated()).toBe(false);
     expect(TestBed.inject(NotificationService).messages()[0].message).toContain('expiré');
   });
-  it('refuse une session expirée et efface sa valeur locale', () => {
+  it('lit une session expirée sans effet de bord puis permet son nettoyage explicite', () => {
     auth.session.set({ ...session(), expiresAt: Date.now() - 1 });
     localStorage.setItem(SESSION_KEY, 'old');
+    const value = auth.session();
+    const status = computed(() => auth.isAuthenticated());
+    expect(status()).toBe(false);
     expect(auth.token()).toBeNull();
+    expect(auth.session()).toBe(value);
+    expect(localStorage.getItem(SESSION_KEY)).toBe('old');
+    auth.clearExpiredSession();
+    expect(auth.session()).toBeNull();
     expect(localStorage.getItem(SESSION_KEY)).toBeNull();
   });
   it('redirige le visiteur d’une route protégée vers le login avec retour', () => {
@@ -153,6 +161,31 @@ describe('Authentification, guards, validateur et intercepteur', () => {
         guestGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
       ),
     ).toBe(true);
+  });
+  it('le guard protégé nettoie une session expirée avant de rediriger', () => {
+    auth.session.set({ ...session(), expiresAt: Date.now() - 1 });
+    const result = TestBed.runInInjectionContext(() =>
+      authGuard({} as ActivatedRouteSnapshot, { url: '/cvs/1/supprimer' } as RouterStateSnapshot),
+    );
+    expect(TestBed.inject(Router).serializeUrl(result as never)).toContain('/connexion');
+    expect(auth.session()).toBeNull();
+  });
+  it('le guest guard nettoie une session expirée et autorise le login', () => {
+    auth.session.set({ ...session(), expiresAt: Date.now() - 1 });
+    expect(
+      TestBed.runInInjectionContext(() =>
+        guestGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+      ),
+    ).toBe(true);
+    expect(auth.session()).toBeNull();
+  });
+  it('l’intercepteur nettoie un token expiré sans l’envoyer à l’API', () => {
+    auth.session.set({ ...session(), expiresAt: Date.now() - 1 });
+    http.get('/api/personnes').subscribe();
+    const req = backend.expectOne('/api/personnes');
+    expect(req.request.headers.has('Authorization')).toBe(false);
+    expect(auth.session()).toBeNull();
+    req.flush([]);
   });
   it('efface uniquement sa propre session à la déconnexion', () => {
     auth.session.set(session());

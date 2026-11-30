@@ -6,9 +6,10 @@ import { catchError } from 'rxjs/operators';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Cv, CvResult } from '../../models/cv';
 import { CvService } from '../../services/cv.service';
+import { AvatarComponent } from '../../../shared/avatar/avatar.component';
 @Component({
   selector: 'app-cv-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, AvatarComponent],
   templateUrl: './cv-detail.component.html',
 })
 export class CvDetailComponent {

@@ -76,11 +76,17 @@ Swagger : https://apilb.tridevs.net/explorer/
 
 Le Swagger expose des **personnes** (nom, prénom, âge, CIN, profession, chemin). Le login renvoie `{ id, ttl, created, userId }` : `id` est un **jeton opaque LoopBack**, pas nécessairement un JWT. Le projet ne le décode pas comme un JWT.
 
-`AuthService` stocke le token et sa date d'expiration dans `localStorage` sous `cvtech.session`. Il ignore les données locales invalides/expirées. L'intercepteur clone la requête et ajoute le jeton dans `Authorization` uniquement pour l'API configurée, hors login. Il ne transmet rien aux domaines tiers. Un 401 de l'API avec token ferme la session locale et affiche un message.
+`AuthService` stocke le token et sa date d'expiration dans `localStorage` sous `cvtech.session`. Il ignore les données locales invalides/expirées. `isAuthenticated()` et `token()` sont des lectures pures, utilisables dans les templates ; le nettoyage explicite des sessions expirées est déclenché par les guards et l'intercepteur. L'intercepteur clone la requête et ajoute le jeton dans `Authorization` uniquement pour l'API configurée, hors login. Il ne transmet rien aux domaines tiers. Un 401 de l'API avec token ferme la session locale et affiche un message.
 
 `HttpHeaders` et `HttpParams` sont immutables : `.set()` renvoie une nouvelle instance. Le login utilise `HttpParams` pour `include=user`. Les lectures et mutations réseau ont un délai maximal de dix secondes côté application.
 
 La blacklist par défaut contient `spam@example.com` et `blocked@example.com`. La liste n'étant pas imposée par le sujet, elle est configurable dans le fichier du validateur. La comparaison ignore les espaces autour de l'adresse et la casse.
+
+## Avatars et CV introuvables
+
+Le composant partagé `AvatarComponent` affiche le champ `path` lorsqu'il contient une URL HTTP(S) ou un chemin d'image relatif. Un chemin relatif désigne un fichier servi avec l'application ; si l'image est absente ou son chargement échoue, les initiales prennent le relais. Le même composant est utilisé dans les cartes et le détail.
+
+Un HTTP 404 sur un identifiant sans fiche fictive correspondante affiche « CV introuvable », sans toast de panne API. Les identifiants fictifs connus restent consultables après le repli de la liste. Les autres erreurs de lecture conservent le comportement FakeCvs et toast demandé par le TP.
 
 ## Architecture
 

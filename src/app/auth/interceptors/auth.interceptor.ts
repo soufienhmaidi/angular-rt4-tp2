@@ -10,6 +10,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const notifications = inject(NotificationService);
   const isApi = request.url === api || request.url.startsWith(`${api}/`);
   const isLogin = request.url.split('?')[0] === `${api}/Users/login`;
+  if (isApi) auth.clearExpiredSession();
   const token = isApi && !isLogin ? auth.token() : null;
   // LoopBack accepte son jeton opaque dans Authorization, sans imposer un JWT.
   const outgoing = token

@@ -10,9 +10,12 @@ export class AuthService {
   readonly session = signal<Session | null>(this.restore());
   isAuthenticated(): boolean {
     const value = this.session();
-    if (value && value.expiresAt > Date.now()) return true;
-    if (value) this.logout();
-    return false;
+    // Une lecture depuis un template ou computed ne modifie jamais la session.
+    return value !== null && value.expiresAt > Date.now();
+  }
+  clearExpiredSession(): void {
+    const value = this.session();
+    if (value && value.expiresAt <= Date.now()) this.logout();
   }
   token(): string | null {
     return this.isAuthenticated() ? this.session()!.token : null;

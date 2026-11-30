@@ -6,9 +6,9 @@ Contrôles exécutés le 28 novembre 2026, avec Node.js 24.22.3, npm 11.19.1 et 
 |---|---|
 | `npm run format:check` | Réussi |
 | `npm run build` (production) | Réussi |
-| Tests Angular (Vitest, DOM simulé) | 38 tests réussis, 4 fichiers |
+| Tests Angular (Vitest, DOM simulé) | 48 tests réussis, 5 fichiers |
 | Tests HTTP de l'API locale (Node) | 5 tests réussis |
-| Total | 43 tests réussis |
+| Total | 53 tests réussis |
 | Swagger du professeur | Consulté ; endpoints et format du token vérifiés |
 | GET distant de personnes et count | Réponses HTTP 200 |
 
@@ -24,6 +24,10 @@ Contrôles exécutés le 28 novembre 2026, avec Node.js 24.22.3, npm 11.19.1 et 
 - Formulaire initial sans erreurs visuelles, erreurs après touched/dirty, email invalide/blacklisté, password de 4 caractères, disabled, message de login refusé, absence de double envoi.
 - Détail rendu dans le DOM simulé, redirection vers login, retour à la liste après suppression, conservation du détail sur erreur.
 - API locale réelle : lecture, refus anonyme, refus de mauvais identifiants, login au format LoopBack et suppression authentifiée.
+
+## Vérifications ciblées supplémentaires
+
+Les dix tests Angular supplémentaires couvrent la gestion explicite des sessions expirées dans les guards et l'intercepteur, les avatars (path vide, URL, erreur de chargement, changement d'image, chemin relatif et protocole non pris en charge), ainsi que le détail fictif sur 404. Les tests existants vérifient maintenant aussi la pureté des lectures de session dans un computed et l'absence de toast de panne pour un vrai CV introuvable.
 
 ## Limites de vérification
 
