@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://apilb.tridevs.net",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

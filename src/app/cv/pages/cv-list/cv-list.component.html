@@ -1,0 +1,34 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">L’ANNUAIRE CVTECH</p>
+    <h1>Des parcours.<br /><span>Des possibilités.</span></h1>
+    <p class="lead">Explorez les profils et découvrez chaque parcours en détail.</p>
+  </div>
+  <div class="heading-aside">
+    <span class="large-number">{{ result()?.data?.length ?? '—' }}</span><span
+      >profils à découvrir</span
+    >
+  </div>
+</section>
+<div class="section-bar">
+  <h2>Tous les profils</h2>
+  <button type="button" class="quiet-button" (click)="load()" [disabled]="loading()">
+    Actualiser
+  </button>
+</div>
+@if (loading()) {
+  <p class="empty-state" role="status">Chargement des CV…</p>
+} @else if (result(); as result) {
+  @if (result.source === 'fallback') {
+    <p class="fallback-note">
+      L’API est indisponible. Ces profils sont des données fictives de secours.
+    </p>
+  }
+  <div class="cv-grid">
+    @for (cv of result.data; track cv.id) {
+      <app-cv-card [cv]="cv" />
+    } @empty {
+      <p class="empty-state">Aucun CV pour le moment.</p>
+    }
+  </div>
+}

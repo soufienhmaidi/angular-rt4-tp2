@@ -1,0 +1,11 @@
+<article class="cv-card">
+  <div class="card-top">
+    <span class="avatar">{{ initials() }}</span><span class="card-label">PROFIL</span>
+  </div>
+  <h2>{{ cv().firstname }} {{ cv().name }}</h2>
+  <p class="job">{{ cv().job || 'Profession non renseignée' }}</p>
+  <div class="card-bottom">
+    <span>{{ cv().age }} ans</span
+    ><a class="text-link" [routerLink]="['/cvs', cv().id]">Voir le détail</a>
+  </div>
+</article>

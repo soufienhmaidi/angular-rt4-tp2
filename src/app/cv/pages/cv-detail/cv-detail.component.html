@@ -1,0 +1,68 @@
+<a class="back-link" routerLink="/cvs">Retour à la liste des CV</a>
+@if (loading()) {
+  <p class="empty-state" role="status">Chargement du profil…</p>
+}
+@if (record(); as record) {
+  <section class="profile-layout">
+    <div class="profile-summary">
+      <span class="avatar avatar-large"
+        >{{ record.data.firstname.charAt(0) }}{{ record.data.name.charAt(0) }}</span
+      >
+      <p class="eyebrow">LE PROFIL</p>
+      <h1>{{ record.data.firstname }}<br />{{ record.data.name }}</h1>
+      <p class="lead">{{ record.data.job }}</p>
+      <span class="profile-tag">{{ record.data.age }} ans</span>
+    </div>
+    <div class="profile-content">
+      <p class="eyebrow">LES INFORMATIONS</p>
+      <h2>Un parcours à découvrir.</h2>
+      <dl class="profile-data">
+        <div>
+          <dt>Prénom</dt>
+          <dd>{{ record.data.firstname }}</dd>
+        </div>
+        <div>
+          <dt>Nom</dt>
+          <dd>{{ record.data.name }}</dd>
+        </div>
+        <div>
+          <dt>Profession</dt>
+          <dd>{{ record.data.job }}</dd>
+        </div>
+        <div>
+          <dt>Âge</dt>
+          <dd>{{ record.data.age }} ans</dd>
+        </div>
+        <div>
+          <dt>CIN</dt>
+          <dd>{{ record.data.cin }}</dd>
+        </div>
+        <div>
+          <dt>Référence du CV</dt>
+          <dd>{{ record.data.id }}</dd>
+        </div>
+      </dl>
+      @if (record.source === 'fallback') {
+        <p class="fallback-note">
+          Fiche fictive de secours. Sa suppression reste locale à cette session.
+        </p>
+      }
+      <div class="danger-panel">
+        <h3>Supprimer cette fiche</h3>
+        <p>La fiche sera retirée de la liste. Une connexion est nécessaire.</p>
+        <button type="button" class="danger-button" (click)="remove()" [disabled]="deleting()">
+          {{
+            deleting()
+              ? 'Suppression…'
+              : auth.isAuthenticated()
+                ? 'Supprimer ce CV'
+                : 'Se connecter pour supprimer'
+          }}
+        </button>
+      </div>
+    </div>
+  </section>
+}
+@if (error()) {
+  <p class="inline-error" role="alert">{{ error() }}</p>
+}

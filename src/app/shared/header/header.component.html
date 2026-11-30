@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" aria-label="CvTech, accueil"
+      ><span class="brand-icon">cv<span>•</span></span
+      ><span>CvTech<small>LE CARNET DES TALENTS</small></span></a
+    >
+    <nav aria-label="Navigation principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Accueil</a
+      >
+      <a routerLink="/cvs" routerLinkActive="active">Les CV</a>
+      @if (auth.isAuthenticated()) {
+        <button type="button" class="nav-button" (click)="logout()">Se déconnecter</button>
+      } @else {
+        <a class="nav-login" routerLink="/connexion" routerLinkActive="active">Connexion</a>
+      }
+    </nav>
+  </div>
+  @if (demo) {
+    <div class="demo-bar">
+      Démonstration locale · données fictives · aucun CV de l’API partagée n’est modifié
+    </div>
+  }
+</header>
