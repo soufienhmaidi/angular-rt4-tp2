@@ -1,9 +1,4 @@
-<div class="section-bar">
-  <h1>Liste des CV</h1>
-  <button type="button" class="quiet-button" (click)="load()" [disabled]="loading()">
-    Actualiser
-  </button>
-</div>
+<h1>Liste des CV</h1>
 @if (loading()) {
   <p class="empty-state" role="status">Chargement des CV…</p>
 } @else if (result(); as result) {

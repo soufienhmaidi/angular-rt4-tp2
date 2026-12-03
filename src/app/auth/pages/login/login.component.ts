@@ -3,7 +3,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../services/auth.service';
 import {
   blacklistedEmailValidator,
@@ -19,7 +18,6 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
-  readonly demo = environment.demo;
   readonly busy = signal(false);
   readonly error = signal('');
   readonly form = new FormGroup({

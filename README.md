@@ -27,7 +27,7 @@ Ouvrir http://localhost:4200, puis se connecter avec :
 - E-mail : `equipe@cvtech.test`
 - Mot de passe : `demo1234`
 
-Ces identifiants fonctionnent **uniquement dans la démonstration locale**. Le bandeau de l'application indique ce mode. Le script démarre une petite API de démonstration sur `127.0.0.1:4001` et Angular sur le port 4200. Les données de cette API sont fictives et réinitialisées à chaque démarrage. Arrêter avec Ctrl+C avant de changer de mode.
+Ces identifiants fonctionnent **uniquement dans la démonstration locale**. Le script démarre une petite API de démonstration sur `127.0.0.1:4001` et Angular sur le port 4200. Les données de cette API sont fictives et réinitialisées à chaque démarrage. Arrêter avec Ctrl+C avant de changer de mode.
 
 Pour simuler une panne de lecture tout en conservant un login local utilisable :
 
@@ -54,7 +54,7 @@ Les pages 6 et 9 sont respectivement une illustration du formulaire et un schém
 
 ## Présentation
 
-L’interface reprend la présentation simple du formulaire de la diapositive 6 : barre Navbar, fond gris clair, champs Email/password sur une colonne et bouton vert Login. Les pages CV utilisent la même présentation sobre. L’accueil décoratif a été remplacé par une page de navigation simple.
+L’interface reprend la présentation simple du formulaire de la diapositive 6 : barre Navbar, fond gris clair, champs Email/password sur une colonne et bouton vert Login. Les pages CV utilisent la même présentation sobre. L’accueil est limité au titre Home. Aucun bandeau de démonstration, identifiant préaffiché ou texte promotionnel n’est ajouté à l’interface. Les identifiants de test restent disponibles dans ce README.
 
 Les liens Home, Cv et Login correspondent aux pages du projet. Les composants Todo et Color du TP1 ne sont pas inclus dans les sources fournies ; aucun lien sans page associée n’est ajouté.
 
