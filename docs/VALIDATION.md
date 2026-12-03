@@ -36,3 +36,9 @@ Aucune suppression, création de compte ni connexion avec un compte réel n'a é
 La compilation des templates et les tests DOM ont réussi. Le parcours visuel dans un navigateur réel n'a pas pu être vérifié ici : l'infrastructure de prévisualisation échoue au démarrage du serveur Vite avec une erreur système d'énumération des interfaces réseau. Cette limite d'environnement n'a pas été contournée en modifiant le code de l'application.
 
 Pour la démonstration finale : lancer `npm run start:demo`, vérifier l'affichage sur ordinateur et téléphone, le login, la suppression et les redirections ; puis utiliser `npm run start:offline` pour montrer le toast et les FakeCvs. Tester `npm start` avec les identifiants de TP pour l'intégration réelle.
+
+## Interface du support — 3 décembre 2026
+
+La présentation a été simplifiée d’après la diapositive 6 : barre Navbar, fond gris clair, formulaire Email/password sur une colonne et bouton vert Login. L’accueil décoratif et son pied de page ont été retirés ; la liste et le détail utilisent le même style sobre. Les fonctionnalités et protections restent inchangées.
+
+Après ces changements : build réussi, 48 tests Angular et 5 tests API locale réussis, format:check réussi. La prévisualisation navigateur reste indisponible dans cet environnement (erreur système uv_interface_addresses) ; vérifier le rendu sur le poste de l’équipe avec npm run start:demo. Les liens Todo/Color visibles dans l’exemple ne sont pas ajoutés sans les composants correspondants du TP1.

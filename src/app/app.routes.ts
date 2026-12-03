@@ -6,7 +6,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./home/home.component').then((m) => m.HomeComponent),
-    title: 'CvTech — Les talents ont une histoire',
+    title: 'CvTech — Accueil',
   },
   {
     path: 'cvs',

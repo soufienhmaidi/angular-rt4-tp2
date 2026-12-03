@@ -39,29 +39,35 @@ Les erreurs de lecture affichent les FakeCvs et un toast, comme demandé. Les id
 
 ## Couverture de l'énoncé
 
-| Page | Exigence | Où regarder |
-|---|---|---|
-| 2 | Header, liens et affichage du composant associé | `shared/header/`, `app.routes.ts`, `router-outlet` |
-| 3 | Liste, lien détail, suppression puis retour à la liste | `cv/components/cv-card/`, `cv/pages/`, `CvService` |
-| 4 | Récupération API ; FakeCvs et toast si échec, liste et détail | `cv/services/cv.service.ts`, `cv/data/fake-cvs.ts`, `NotificationService` |
-| 5–7 | Email/password obligatoires, minimum 4, bordures rouges après interaction, message email, bouton disabled | `auth/pages/login/` avec Reactive Forms |
-| 8 | Validateur d'e-mails blacklistés | `auth/validators/blacklisted-email.validator.ts` |
-| 9–12 | Login, token localStorage, headers et paramètres immutables | `AuthService`, `auth.interceptor.ts` |
-| 13 | Guards des routes ; login interdit à un utilisateur connecté | `authGuard` et `guestGuard` |
-| 14 | Intercepteur centralisant l'ajout du token | `auth/interceptors/auth.interceptor.ts` |
+| Page | Exigence                                                                                                  | Où regarder                                                               |
+| ---- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 2    | Header, liens et affichage du composant associé                                                           | `shared/header/`, `app.routes.ts`, `router-outlet`                        |
+| 3    | Liste, lien détail, suppression puis retour à la liste                                                    | `cv/components/cv-card/`, `cv/pages/`, `CvService`                        |
+| 4    | Récupération API ; FakeCvs et toast si échec, liste et détail                                             | `cv/services/cv.service.ts`, `cv/data/fake-cvs.ts`, `NotificationService` |
+| 5–7  | Email/password obligatoires, minimum 4, bordures rouges après interaction, message email, bouton disabled | `auth/pages/login/` avec Reactive Forms                                   |
+| 8    | Validateur d'e-mails blacklistés                                                                          | `auth/validators/blacklisted-email.validator.ts`                          |
+| 9–12 | Login, token localStorage, headers et paramètres immutables                                               | `AuthService`, `auth.interceptor.ts`                                      |
+| 13   | Guards des routes ; login interdit à un utilisateur connecté                                              | `authGuard` et `guestGuard`                                               |
+| 14   | Intercepteur centralisant l'ajout du token                                                                | `auth/interceptors/auth.interceptor.ts`                                   |
 
 Les pages 6 et 9 sont respectivement une illustration du formulaire et un schéma d'authentification ; elles n'ajoutent pas d'autre fonctionnalité. Le TP2 présuppose un CvTech existant : le socle CV nécessaire est fourni ici. Les composants Todo/Color visibles dans une illustration d'un autre écran ne sont pas des exercices demandés dans ce TP2.
 
+## Présentation
+
+L’interface reprend la présentation simple du formulaire de la diapositive 6 : barre Navbar, fond gris clair, champs Email/password sur une colonne et bouton vert Login. Les pages CV utilisent la même présentation sobre. L’accueil décoratif a été remplacé par une page de navigation simple.
+
+Les liens Home, Cv et Login correspondent aux pages du projet. Les composants Todo et Color du TP1 ne sont pas inclus dans les sources fournies ; aucun lien sans page associée n’est ajouté.
+
 ## Routes
 
-| URL | Utilisation |
-|---|---|
-| `/` | Accueil |
-| `/cvs` | Liste publique des CV |
-| `/cvs/:id` | Détail public d'un CV |
+| URL                  | Utilisation                                            |
+| -------------------- | ------------------------------------------------------ |
+| `/`                  | Accueil                                                |
+| `/cvs`               | Liste publique des CV                                  |
+| `/cvs/:id`           | Détail public d'un CV                                  |
 | `/cvs/:id/supprimer` | Détail destiné à la suppression, protégé par authGuard |
-| `/connexion` | Login, protégé par guestGuard |
-| Autre URL | Page introuvable |
+| `/connexion`         | Login, protégé par guestGuard                          |
+| Autre URL            | Page introuvable                                       |
 
 Depuis le détail, un compte connecté peut supprimer le CV directement. Un visiteur est orienté vers la connexion, puis vers la route protégée ; il doit cliquer sur le bouton de suppression pour confirmer son action. Un échec de suppression conserve la fiche et affiche une erreur. Le frontend vérifie la session ; l'autorisation réelle reste celle du serveur.
 

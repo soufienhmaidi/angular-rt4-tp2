@@ -1,72 +1,55 @@
-<section class="login-layout">
-  <div class="login-intro">
-    <p class="eyebrow">VOTRE ESPACE CVTECH</p>
-    <h1>Retrouvons<br /><span>vos talents.</span></h1>
-    <p class="lead">Connectez-vous pour gérer les fiches de l’annuaire.</p>
-    <div class="login-art" aria-hidden="true">
-      <span class="art-circle"></span><span class="art-square"></span
-      ><span class="art-label">CV<br /><small>VOTRE PROCHAIN CHAPITRE</small></span>
-    </div>
-  </div>
-  <div class="login-card">
-    <p class="eyebrow">BIENVENUE</p>
-    <h2>Connexion</h2>
-    <p>Renseignez les identifiants de votre compte.</p>
-    @if (demo) {
-      <div class="demo-credentials">
-        <strong>Compte de démonstration local</strong><span>equipe@cvtech.test</span
-        ><span>Mot de passe : demo1234</span>
-      </div>
-    }
-    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <label for="email">E-mail</label
-      ><input
-        id="email"
-        type="email"
-        formControlName="email"
-        autocomplete="username"
-        placeholder="vous@exemple.com"
-        [class.invalid]="invalid('email')"
-        [attr.aria-invalid]="invalid('email')"
-        aria-describedby="email-error"
-      />
-      <div id="email-error" class="field-error">
-        @if (invalid('email')) {
-          @if (form.controls.email.hasError('required')) {
-            L’e-mail est obligatoire.
-          } @else if (form.controls.email.hasError('blacklistedEmail')) {
-            Cette adresse e-mail n’est pas autorisée.
-          } @else {
-            Saisissez une adresse e-mail valide.
-          }
+<section class="login-layout" aria-label="Connexion">
+  @if (demo) {
+    <p class="demo-credentials">Compte local : equipe@cvtech.test — mot de passe : demo1234</p>
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="email">Email :</label
+    ><input
+      id="email"
+      type="email"
+      formControlName="email"
+      autocomplete="username"
+      placeholder="vous@exemple.com"
+      [class.invalid]="invalid('email')"
+      [attr.aria-invalid]="invalid('email')"
+      aria-describedby="email-error"
+    />
+    <div id="email-error" class="field-error">
+      @if (invalid('email')) {
+        @if (form.controls.email.hasError('required')) {
+          L’e-mail est obligatoire.
+        } @else if (form.controls.email.hasError('blacklistedEmail')) {
+          Cette adresse e-mail n’est pas autorisée.
+        } @else {
+          Saisissez une adresse e-mail valide.
         }
-      </div>
-      <label for="password">Mot de passe</label
-      ><input
-        id="password"
-        type="password"
-        formControlName="password"
-        autocomplete="current-password"
-        placeholder="Au moins 4 caractères"
-        [class.invalid]="invalid('password')"
-        [attr.aria-invalid]="invalid('password')"
-        aria-describedby="password-error"
-      />
-      <div id="password-error" class="field-error">
-        @if (invalid('password')) {
-          @if (form.controls.password.hasError('required')) {
-            Le mot de passe est obligatoire.
-          } @else {
-            Le mot de passe doit contenir au moins 4 caractères.
-          }
-        }
-      </div>
-      @if (error()) {
-        <p class="inline-error" role="alert">{{ error() }}</p>
       }
-      <button class="primary-button full-width" type="submit" [disabled]="form.invalid || busy()">
-        {{ busy() ? 'Connexion…' : 'Envoyer' }}
-      </button>
-    </form>
-  </div>
+    </div>
+    <label for="password">password :</label
+    ><input
+      id="password"
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+      placeholder="Au moins 4 caractères"
+      [class.invalid]="invalid('password')"
+      [attr.aria-invalid]="invalid('password')"
+      aria-describedby="password-error"
+    />
+    <div id="password-error" class="field-error">
+      @if (invalid('password')) {
+        @if (form.controls.password.hasError('required')) {
+          Le mot de passe est obligatoire.
+        } @else {
+          Le mot de passe doit contenir au moins 4 caractères.
+        }
+      }
+    </div>
+    @if (error()) {
+      <p class="inline-error" role="alert">{{ error() }}</p>
+    }
+    <button class="primary-button full-width" type="submit" [disabled]="form.invalid || busy()">
+      {{ busy() ? 'Connexion…' : 'Login' }}
+    </button>
+  </form>
 </section>

@@ -1,17 +1,5 @@
-<section class="page-heading">
-  <div>
-    <p class="eyebrow">L’ANNUAIRE CVTECH</p>
-    <h1>Des parcours.<br /><span>Des possibilités.</span></h1>
-    <p class="lead">Explorez les profils et découvrez chaque parcours en détail.</p>
-  </div>
-  <div class="heading-aside">
-    <span class="large-number">{{ result()?.data?.length ?? '—' }}</span><span
-      >profils à découvrir</span
-    >
-  </div>
-</section>
 <div class="section-bar">
-  <h2>Tous les profils</h2>
+  <h1>Liste des CV</h1>
   <button type="button" class="quiet-button" (click)="load()" [disabled]="loading()">
     Actualiser
   </button>

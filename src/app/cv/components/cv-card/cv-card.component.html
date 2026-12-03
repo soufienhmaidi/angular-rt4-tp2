@@ -1,14 +1,8 @@
 <article class="cv-card">
-  <div class="card-top">
-    <app-avatar [path]="cv().path" [firstname]="cv().firstname" [name]="cv().name" /><span
-      class="card-label"
-      >PROFIL</span
-    >
-  </div>
-  <h2>{{ cv().firstname }} {{ cv().name }}</h2>
-  <p class="job">{{ cv().job || 'Profession non renseignée' }}</p>
-  <div class="card-bottom">
-    <span>{{ cv().age }} ans</span
-    ><a class="text-link" [routerLink]="['/cvs', cv().id]">Voir le détail</a>
+  <app-avatar [path]="cv().path" [firstname]="cv().firstname" [name]="cv().name" />
+  <div class="card-content">
+    <h2>{{ cv().firstname }} {{ cv().name }}</h2>
+    <p>{{ cv().job || 'Profession non renseignée' }} — {{ cv().age }} ans</p>
+    <a class="primary-button" [routerLink]="['/cvs', cv().id]">Voir le détail</a>
   </div>
 </article>
